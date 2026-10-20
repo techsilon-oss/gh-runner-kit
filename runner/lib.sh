@@ -1,5 +1,6 @@
 # Shared helpers for install.sh / uninstall.sh / status.sh. Sourced, not executed.
 # shellcheck shell=bash
+# shellcheck disable=SC2034  # variables here are consumed by the sourcing scripts
 
 GHRK_BASE="${GHRK_BASE:-/opt/actions-runner}"      # all runners live under here
 GHRK_USER="${GHRK_USER:-ghrunner}"                 # unprivileged user jobs run as
@@ -55,7 +56,7 @@ org_token() {
       echo "  Get one at https://github.com/organizations/$org/settings/actions/runners/new" >&2
     read -rsp "  token: " tok </dev/tty; echo >&2
   fi
-  [ -n "$tok" ] && [ "$tok" != null ] || die "empty $kind token for $org"
+  if [ -z "$tok" ] || [ "$tok" = null ]; then die "empty $kind token for $org"; fi
   _GHRK_TOKENS[$key]="$tok"
   GHRK_TOKEN="$tok"
 }
