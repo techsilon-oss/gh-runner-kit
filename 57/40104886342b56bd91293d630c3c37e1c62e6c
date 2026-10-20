@@ -1,0 +1,58 @@
+runner/install.sh
+  s_067791e02c3309::t_f178a28bac538a 98-99,103
+  s_067791e02c3309::t_0e320ee7cd31e9 10
+  s_067791e02c3309::t_f7f0f3f1c50e44 1-9,11-97,100-102,104-105
+examples/ci-caller.yml
+  s_067791e02c3309::t_11abe9161779f7 1-39
+runner/uninstall.sh
+  s_067791e02c3309::t_5d8bf3996f27dc 1-11,13-31
+  s_067791e02c3309::t_0e320ee7cd31e9 12
+.gitignore
+  s_067791e02c3309::t_f83233aaf9bd9b 1-2
+runner/runners.conf.example
+  s_067791e02c3309::t_4bdc41f8ae1ad3 1-15
+runner/lib.sh
+  s_067791e02c3309::t_e475f56ed94830 1-36,40-45,47-59,61
+  s_067791e02c3309::t_bbb2ffd0a0d2d5 60
+  s_067791e02c3309::t_f4781ec1de7233 37-39,46
+docs/setup.md
+  s_067791e02c3309::t_a366ca8be7e6d4 1-87
+.github/workflows/ci.yml
+  s_067791e02c3309::t_aac30675a99e6c 1-45
+LICENSE
+  s_067791e02c3309::t_b8b0a5f3a9649b 1-21
+.github/workflows/pick-runner.yml
+  s_067791e02c3309::t_3f95dc167ac730 1-74,76-99,106-124,133-150
+  s_067791e02c3309::t_3fd343b9c70398 75
+  s_067791e02c3309::t_85fab1aa4bf008 103-105
+  s_067791e02c3309::t_dfb481087d1a8b 100-102
+  s_067791e02c3309::t_0c2284bba35f9f 125-132
+tools/onboard-repo.sh
+  s_067791e02c3309::t_c9d59685a7e283 1-21
+runner/status.sh
+  s_067791e02c3309::t_34e46569f44fcb 16
+  s_067791e02c3309::t_9fe1eb22288192 1-6,8-15,17-32
+  s_067791e02c3309::t_0e320ee7cd31e9 7
+README.md
+  s_067791e02c3309::t_524c86327181b6 1-50
+.gitattributes
+  s_067791e02c3309::t_f83233aaf9bd9b 1
+docs/operations.md
+  s_067791e02c3309::t_882248e3017ba8 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5740104886342b56bd91293d630c3c37e1c62e6c",
+  "prompts": {},
+  "sessions": {
+    "s_067791e02c3309": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "66e15eab-2160-4fbd-b206-23f6d1cd0151",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sujit Gangadharan <gsujit@gmail.com>"
+    }
+  }
+}
