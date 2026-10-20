@@ -1,0 +1,15 @@
+# Which orgs get runners on THIS machine, and how many.
+# Copy to runners.conf (git-ignored) and edit; then: sudo ./install.sh
+#
+#   <org>  <count>  [extra,labels]
+#
+# Each runner runs one job at a time, so <count> = how many jobs from that org
+# can run in parallel here. Runners are named <hostname>-<org>-<n> and labelled
+# ghrk + ghrk-<hostname> (GitHub adds self-hosted, Linux, ARM64/X64 itself).
+#
+# Only list orgs whose repos you trust: runners are persistent, and org runners
+# must never serve public repos (keep "Allow public repositories" OFF on the
+# org's Default runner group — it is off unless someone turns it on).
+
+rent-a-vacation  2
+# techsilon-apps 1

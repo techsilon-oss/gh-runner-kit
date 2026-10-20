@@ -1,0 +1,39 @@
+# Example: a private repo's CI using the picker. Copy into .github/workflows/.
+#
+# Per repo, once (tools/onboard-repo.sh does both secrets):
+#   secrets  GHRK_APP_ID, GHRK_APP_KEY      — the picker's GitHub App
+#   variable GHRK_MODE (optional)           — auto (default) | self-hosted | hosted
+#     set GHRK_MODE=self-hosted when the org's hosted minutes are exhausted;
+#     set GHRK_MODE=hosted to take the self-hosted machine out of rotation.
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+jobs:
+  runner:
+    uses: techsilon-oss/gh-runner-kit/.github/workflows/pick-runner.yml@v1
+    with:
+      mode: ${{ vars.GHRK_MODE || 'auto' }}
+    secrets:
+      GHRK_APP_ID: ${{ secrets.GHRK_APP_ID }}
+      GHRK_APP_KEY: ${{ secrets.GHRK_APP_KEY }}
+
+  test:
+    needs: runner                        # every job that should follow the pick
+    runs-on: ${{ fromJSON(needs.runner.outputs.runs-on) }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  # A job with its own `needs:` must list runner too:
+  #   needs: [runner, test]
+  #   runs-on: ${{ fromJSON(needs.runner.outputs.runs-on) }}

@@ -1,0 +1,45 @@
+# This repo's own checks. Always GitHub-hosted: the repo is public, so its
+# workflows must never reach a self-hosted runner (and public minutes are free).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck -x runner/*.sh tools/*.sh
+      - name: actionlint
+        uses: docker://rhysd/actionlint:1.7.7
+        with:
+          args: -color
+
+  # End-to-end through the reusable workflow: with no App secrets and a public
+  # repo, the picker must fall back to hosted and its output must be usable.
+  self-test-pick:
+    uses: ./.github/workflows/pick-runner.yml
+
+  self-test-use:
+    needs: self-test-pick
+    runs-on: ${{ fromJSON(needs.self-test-pick.outputs.runs-on) }}
+    timeout-minutes: 2
+    steps:
+      - name: picker fell back to hosted
+        env:
+          TARGET: ${{ needs.self-test-pick.outputs.target }}
+        run: |
+          echo "target=$TARGET runner=$RUNNER_NAME"
+          [ "$TARGET" = hosted ]
