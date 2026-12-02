@@ -11,5 +11,6 @@
 # must never serve public repos (keep "Allow public repositories" OFF on the
 # org's Default runner group — it is off unless someone turns it on).
 
-rent-a-vacation  2
-# techsilon-apps 1
+# Example: two runners for example-org, one for another-org.
+# example-org  2
+# another-org  1
