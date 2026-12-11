@@ -1,0 +1,16 @@
+# Keeps the actions in this repo's workflows current (KIT-STANDARD.md, "Runtimes and
+# dependencies"). This repo has no package.json.
+#
+# The `docker://rhysd/actionlint:<version>` step is pinned in ci.yml: raise it by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      actions:
+        update-types: [minor, patch]
